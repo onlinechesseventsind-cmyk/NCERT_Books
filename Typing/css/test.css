@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Typeora — Timed Test mode
+   While a test is being taken (body.test-focus) the page uses the same
+   distraction-free exam skin as the SSC-style typing stage: a read-only
+   passage panel, a large typing box, a serif clock and green actions.
+   The result screen keeps Typeora's regular themed styling.
+   ========================================================================== */
+
+/* Focus shell: hide the app chrome while the test is on screen ------------- */
+body.test-focus .sidebar,
+body.test-focus .topbar,
+body.test-focus .sidebar-overlay { display: none !important; }
+body.test-focus .main { margin-left: 0; }
+body.test-focus .content { padding: 0; }
+body.test-focus .view-root { max-width: none; }
+body.test-focus .view-root.page-enter { animation: none; }
+body.test-focus { background: #121212; }
+html:has(body.test-focus) { background-color: #121212; }
+
+/* Base (result + empty states, regular Typeora shell) ---------------------- */
+.test-page { display: flex; flex-direction: column; gap: 18px; }
+.test-page.test-finished .test-top,
+.test-page.test-finished .test-page-head { display: none; }
+.test-page .result-root { scroll-margin-top: 18px; }
+.test-page .result-screen { gap: 15px; }
+.test-page .result-actions { margin-top: 2px; }
+.test-result-metric { min-width: 0; }
+
+.test-shell { display: flex; flex-direction: column; gap: 18px; }
+.test-loading,
+.test-empty { padding: 26px 24px; }
+.test-loading {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  color: var(--text-soft); font-size: 13.5px;
+}
+.test-loading-icon {
+  width: 44px; height: 44px; border-radius: 14px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--primary); background: var(--primary-soft);
+}
+.test-loading-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.test-loading-copy strong { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.test-loading-copy span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+
+/* --------------------------------------------------------------------------
+   Exam skin (only while the test is active)
+   -------------------------------------------------------------------------- */
+body.test-focus .test-page {
+  min-height: 100vh; width: 100%;
+  display: flex; flex-direction: column; gap: 0; overflow-x: clip;
+  background: #121212; color: #f2f2f2;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif', serif;
+}
+
+/* Top bar: quiet Exit / Change passage / length controls, serif clock right - */
+.test-top {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 6px 16px; flex-wrap: wrap;
+  padding: 10px clamp(14px, 2.7vw, 34px) 4px;
+}
+.test-top .exam-top-right { padding-right: 2px; }
+.test-clock {
+  font-family: inherit; font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1;
+  color: #d8d8d8; font-variant-numeric: tabular-nums; white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.test-clock.is-low { color: #f0b45a; }
+.test-clock.is-critical { color: #ff8a8a; }
+.test-clock-status.is-low { color: #f0b45a; }
+.test-clock-status.is-critical { color: #ff8a8a; }
+
+.test-duration {
+  display: inline-flex; align-items: center; gap: 7px; margin-left: 4px;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif', serif; font-size: 14px; color: #a9a9a9; white-space: nowrap;
+}
+.test-duration-label { line-height: 1; }
+.exam-select {
+  height: 30px; min-width: 92px; padding: 0 26px 0 9px; border-radius: 6px;
+  border: 1px solid #454545; background-color: #1b1b1b; color: #e8e8e8;
+  font-family: inherit; font-size: 14px; line-height: 1; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c7c7c7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 7px center;
+  -webkit-appearance: none; appearance: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.exam-select:hover { border-color: #6b6b6b; color: #ffffff; }
+.exam-select:focus-visible { outline: 2px solid #8fce91; outline-offset: 2px; }
+.exam-select:disabled { opacity: 0.45; cursor: not-allowed; }
+.exam-select option { background: #1b1b1b; color: #e8e8e8; }
+
+/* Card: no chrome, just the exam panels ----------------------------------- */
+body.test-focus .test-card {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible;
+}
+
+/* Read-only passage panel (top) ------------------------------------------- */
+body.test-focus .test-passage-wrap { padding: 8px clamp(14px, 2.7vw, 34px) 0; }
+.test-passage {
+  height: 224px; max-height: 42vh; overflow-y: auto; overflow-x: hidden;
+  padding: 11px 12px 11px 8px; border-radius: 4px;
+  border: 1px solid #787878; background: #121212; color: #ffffff;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif', serif;
+  font-size: clamp(17px, 1.55vw, 21px); font-weight: 500;
+  line-height: 1.58; letter-spacing: 0.002em;
+  scroll-behavior: auto; overscroll-behavior: contain;
+  scrollbar-width: auto; scrollbar-color: #707070 #1a1a1a;
+}
+.test-passage::-webkit-scrollbar { width: 14px; height: 14px; }
+.test-passage::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 4px; }
+.test-passage::-webkit-scrollbar-thumb { background: #707070; border-radius: 4px; border: 3px solid #1a1a1a; }
+.test-passage::-webkit-scrollbar-thumb:hover { background: #9a9a9a; }
+.test-passage:focus-visible { outline: 2px solid #8fce91; outline-offset: 2px; }
+.test-passage-text {
+  margin: 0; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal;
+  font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+/* Typing box (bottom) ------------------------------------------------------ */
+body.test-focus .test-input-wrap {
+  padding: 34px clamp(14px, 2.7vw, 34px) 34px;
+  display: flex; flex-direction: column; gap: 0; min-width: 0;
+}
+.test-input {
+  display: block; width: 100%; height: 235px; max-height: 50vh; min-height: 150px; resize: none;
+  padding: 11px 12px 12px 8px; border-radius: 4px;
+  border: 1px solid #787878; background: #3b3b3b; color: #f5f5f5;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif', serif;
+  font-size: clamp(17px, 1.55vw, 21px); font-weight: 400; line-height: 1.55; letter-spacing: 0.002em;
+  caret-color: #f5f5f5; tab-size: 2;
+  font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0;
+  transition: border-color 0.15s ease;
+}
+.test-input::placeholder { color: #a3a3a3; opacity: 1; }
+.test-input:hover { border-color: #a8a8a8; }
+.test-input:focus { outline: none; border-color: #a8a8a8; box-shadow: none; }
+.test-input:disabled { opacity: 0.72; cursor: wait; }
+body.test-focus .test-input:focus-visible { outline: none; }
+
+/* Live stats + progress stay in the DOM but are not part of the exam skin -- */
+.test-live, .test-progress { display: none; }
+
+/* Green exam action buttons: Restart + Submit Test ------------------------- */
+.test-actions {
+  display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 20px 62px;
+  padding: 25px 0 0 16px;
+}
+.test-actions .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0; flex: 0 0 auto;
+  min-width: 98px; height: 48px; padding: 0 22px; border-radius: 8px;
+  border: 1px solid #336d36; background: #4caf50; color: #fff; box-shadow: none;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif', serif; font-size: 17px; font-weight: 700; letter-spacing: 0.1px;
+  cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.test-actions .btn .ico, .test-actions .btn .icon { display: none; }
+.test-actions .btn-primary { min-width: 128px; background: #4caf50; border-color: #336d36; color: #ffffff; }
+.test-actions .btn:hover,
+.test-actions .btn-primary:hover { background: #57b85b; border-color: #3f7f42; color: #ffffff; transform: none; box-shadow: none; }
+.test-actions .btn:active { transform: translateY(1px); }
+.test-actions .btn:focus-visible { outline: 2px solid #a5d6a7; outline-offset: 2px; }
+.test-actions .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.test-actions .btn[disabled]:hover { background: #4caf50; border-color: #336d36; }
+
+/* Quiet footer: keyboard hint + live character counter -------------------- */
+.test-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap;
+  padding: 20px 2px 0; border-top: 0; background: transparent;
+  font-family: var(--font-sans); font-size: 11.5px; line-height: 1.6; color: #8f8f8f;
+}
+.test-foot-hint { display: inline-flex; align-items: flex-start; gap: 6px; min-width: 0; }
+.test-foot-hint .ico, .test-foot-hint .icon { flex: none; width: 14px; height: 14px; margin-top: 1px; color: #8f8f8f; }
+.test-foot-meta { font-family: var(--font-mono); font-size: 11.5px; color: #b5b5b5; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Reduced motion ----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .test-clock, .test-input { transition: none; }
+}
+
+/* Responsive --------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .test-page { gap: 14px; }
+  body.test-focus .test-page { gap: 0; }
+  .test-top { padding: 10px 14px 4px; gap: 6px 10px; }
+  .test-duration { margin-left: 0; font-size: 13px; }
+  .exam-select { height: 30px; }
+  body.test-focus .test-passage-wrap { padding: 6px 12px 0; }
+  .test-passage { height: clamp(190px, 32vh, 260px); max-height: 46vh; padding: 10px 10px 10px 8px; font-size: clamp(16px, 4.3vw, 19px); line-height: 1.56; }
+  body.test-focus .test-input-wrap { padding: 16px 12px 28px; }
+  .test-input { height: clamp(150px, 28vh, 200px); max-height: 46vh; padding: 10px 10px 10px 8px; font-size: clamp(16px, 4.2vw, 19px); line-height: 1.5; }
+  .test-actions { gap: 14px 16px; padding: 16px 0 0 2px; }
+  .test-actions .btn { flex: 1 1 0; min-width: 112px; height: 46px; padding: 0 14px; font-size: 16px; }
+  .test-actions .btn-primary { min-width: 132px; }
+  .test-foot { padding: 14px 2px 0; font-size: 11px; justify-content: space-between; }
+  .test-loading, .test-empty { padding: 20px 16px; }
+}
+
+@media (max-width: 380px) {
+  .test-top .exam-topbtn { padding: 0 5px; font-size: 14px; gap: 4px; }
+  .test-duration-label { display: none; }
+  .test-clock { font-size: 20px; }
+  .test-actions .btn { font-size: 15px; }
+  .test-foot-hint span { display: inline; }
+}
